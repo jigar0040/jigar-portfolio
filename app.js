@@ -472,6 +472,10 @@
     const thumb = getThumbnail(proj);
     const stage = document.getElementById("lbStage");
     const modal = document.getElementById("lightboxModal");
+    const box = modal?.querySelector(".lightbox");
+    if (box) {
+      box.classList.toggle("lightbox--vertical", proj.aspect === "9:16");
+    }
 
     setText("lbCategory", (proj.category || "VIDEO").toUpperCase());
     setText("lbDuration", proj.duration || proj.aspect || "HD");
