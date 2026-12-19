@@ -332,9 +332,29 @@
             Open Original Link ↗
           </a>
           <button type="button" class="btn btn-secondary" id="lbCopyLinkBtn">Copy Video Link</button>
-          <button type="button" class="btn btn-ghost" id="lbEditBtn">Edit in Studio</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Studio Password Modal -->
+  <div class="modal-backdrop" id="studioLockModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-modal">
+      <button class="modal-close" id="lockCloseBtn" type="button" aria-label="Close password prompt">✕</button>
+      <p class="lock-kicker mono">🔒 STUDIO ACCESS</p>
+      <h3 id="lockTitle">Enter Password</h3>
+      <p class="lock-desc">Enter your Studio Mode password to manage links and portfolio details.</p>
+      <form class="lock-form" id="studioLockForm">
+        <div class="field">
+          <label for="studioPassInput">Password</label>
+          <input id="studioPassInput" type="password" placeholder="Enter password" autocomplete="current-password" required />
+        </div>
+        <p class="lock-error mono" id="studioLockError" role="alert"></p>
+        <div class="lock-actions">
+          <button type="button" class="btn btn-ghost" id="lockCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock Studio</button>
+        </div>
+      </form>
     </div>
   </div>
 

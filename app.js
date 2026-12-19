@@ -2,7 +2,10 @@
   "use strict";
 
   const STORAGE_KEY = "jigar_portfolio_studio_v7";
+  const STUDIO_UNLOCK_KEY = "jigar_studio_unlocked_v1";
+  const STUDIO_PASS_HASH = "bd8a8ba0f53827a1d67ee0e464bde36873834f2ab64ef21f3e9206982cd587ac";
   const CATEGORIES = ["All", "Reels", "Cinematic", "Events", "Commercial", "Editing"];
+  let pendingStudioArgs = null;
 
   const defaultData = clone(window.PORTFOLIO_DATA || { profile: {}, services: [], projects: [] });
   let state = loadState();
@@ -478,10 +481,6 @@
     const thumb = getThumbnail(proj);
     const stage = document.getElementById("lbStage");
     const modal = document.getElementById("lightboxModal");
-    const box = modal?.querySelector(".lightbox");
-    if (box) {
-      box.classList.toggle("lightbox--vertical", proj.aspect === "9:16");
-    }
 
     setText("lbCategory", (proj.category || "VIDEO").toUpperCase());
     setText("lbDuration", proj.duration || proj.aspect || "HD");
@@ -571,9 +570,124 @@
     openLightbox(next);
   }
 
+  /* ---------------- Studio Password Gate ---------------- */
+
+  function isStudioUnlocked() {
+    try {
+      return sessionStorage.getItem(STUDIO_UNLOCK_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function sha256Fallback(ascii) {
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const maxWord = Math.pow(2, 32);
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    let hash = [
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ];
+    const k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = hash[primeCounter] || ((Math.pow(candidate, 0.5) * maxWord) | 0);
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    hash = hash.slice(0, 8);
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      if (j >> 8) return "";
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (let j = 0; j < words.length; ) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 =
+          hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) +
+          k[i] +
+          (w[i] =
+            i < 16
+              ? w[i]
+              : (w[i - 16] +
+                  (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                  w[i - 7] +
+                  (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                0);
+        const temp2 =
+          (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    return hash.map((v) => (v >>> 0).toString(16).padStart(8, "0")).join("");
+  }
+
+  async function hashPassword(str) {
+    if (window.crypto && crypto.subtle && typeof TextEncoder !== "undefined") {
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      } catch {
+        // fall through to JS fallback
+      }
+    }
+    return sha256Fallback(str);
+  }
+
+  function promptStudioUnlock(tab = "videos", editProjectId = null) {
+    pendingStudioArgs = { tab, editProjectId };
+    const modal = document.getElementById("studioLockModal");
+    const input = document.getElementById("studioPassInput");
+    const err = document.getElementById("studioLockError");
+    if (err) err.textContent = "";
+    if (input) input.value = "";
+    if (modal) {
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => input?.focus(), 60);
+    }
+  }
+
+  function closeStudioLock() {
+    const modal = document.getElementById("studioLockModal");
+    if (modal) {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+    }
+    document.body.style.overflow = "";
+    pendingStudioArgs = null;
+  }
+
   /* ---------------- Studio Drawer (Add / Edit Links) ---------------- */
 
   function openStudio(tab = "videos", editProjectId = null) {
+    if (!isStudioUnlocked()) {
+      promptStudioUnlock(tab, editProjectId);
+      return;
+    }
     const drawer = document.getElementById("studioDrawer");
     drawer.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
@@ -881,21 +995,40 @@ window.PORTFOLIO_DATA = ${JSON.stringify(state, null, 2)};
     document.getElementById("lbCopyLinkBtn")?.addEventListener("click", () => {
       if (currentLightboxProject?.url) copyText(currentLightboxProject.url, "Video link copied!");
     });
-    document.getElementById("lbEditBtn")?.addEventListener("click", () => {
-      if (!currentLightboxProject || currentLightboxProject.id === "showreel") {
-        closeLightbox();
-        openStudio("profile");
-        return;
+
+    // Studio Password Modal events
+    document.getElementById("lockCloseBtn")?.addEventListener("click", closeStudioLock);
+    document.getElementById("lockCancelBtn")?.addEventListener("click", closeStudioLock);
+    document.getElementById("studioLockModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "studioLockModal") closeStudioLock();
+    });
+    document.getElementById("studioLockForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("studioPassInput");
+      const err = document.getElementById("studioLockError");
+      const entered = input ? input.value : "";
+      const digest = await hashPassword(entered);
+      if (digest === STUDIO_PASS_HASH) {
+        try {
+          sessionStorage.setItem(STUDIO_UNLOCK_KEY, "1");
+        } catch {
+          // ignore storage restrictions
+        }
+        const args = pendingStudioArgs || { tab: "videos", editProjectId: null };
+        closeStudioLock();
+        openStudio(args.tab, args.editProjectId);
+        showToast("Studio Mode unlocked!");
+      } else {
+        if (err) err.textContent = "Wrong password — please try again.";
+        input?.select();
       }
-      const id = currentLightboxProject.id;
-      closeLightbox();
-      openStudio("videos", id);
     });
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeLightbox();
+        closeStudioLock();
         closeStudio();
       } else if (currentLightboxIndex >= 0) {
         if (e.key === "ArrowRight") stepLightbox(1);
