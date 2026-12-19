@@ -125,9 +125,31 @@ window.PORTFOLIO_DATA = {
       year: "2026",
       role: "Shoot · Video Editing",
       client: "@jigs._.2004",
+      views: "", // Enter your real reel view count (e.g. "5.2K")
+      likes: "77",
+      comments: "2",
       description:
         "Candid reel edit capturing everyday student life vibes across Ahmedabad, Gujarat.",
       featured: false,
+      isSample: false
+    },
+    {
+      id: "proj-ig-3",
+      title: "Finally Audio mil gya!",
+      category: "Reels",
+      aspect: "9:16",
+      url: "https://www.instagram.com/reel/DfhSXmDM-P_/",
+      thumbnail: "assets/thumb-night-reel.jpg",
+      duration: "Reel",
+      year: "2026",
+      role: "Creator · Video Editing",
+      client: "@jigs._.2004",
+      views: "", // Enter your real reel view count (e.g. "25K")
+      likes: "1,161",
+      comments: "2",
+      description:
+        "Relatable viral Instagram reel on @jigs._.2004 — \"Finally Audio mil gya!\"",
+      featured: true,
       isSample: false
     }
   ]

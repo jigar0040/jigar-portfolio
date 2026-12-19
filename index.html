@@ -34,11 +34,6 @@
   <!-- Subtle cinematic grain overlay -->
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Timeline scroll progress scrubber -->
-  <div class="timeline-progress" aria-hidden="true">
-    <div class="timeline-progress__fill" id="scrollProgress"></div>
-  </div>
-
   <!-- Top Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -64,14 +59,6 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
-        </button>
-
-        <button class="manage-btn" id="openStudioBtn" type="button" title="Add or edit Instagram &amp; video links">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-          </svg>
-          <span>Manage</span>
         </button>
 
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -106,11 +93,6 @@
       </div>
 
       <div class="container hero-content">
-        <div class="hero-eyebrow reveal">
-          <span class="status-dot"></span>
-          <span id="heroBadge">Available for Freelance &amp; Collaborations</span>
-        </div>
-
         <h1 class="hero-title reveal">
           <span class="hero-title-line" id="heroFirstName">JIGAR</span>
           <span class="hero-title-line hero-title-outline" id="heroLastName">BHADRESHWARA</span>
@@ -341,6 +323,7 @@
           <span class="dot-sep">•</span>
           <span id="lbYear">2025</span>
           <span class="platform-pill" id="lbPlatform">Instagram</span>
+          <span class="lb-stats" id="lbStats" hidden></span>
         </div>
         <h3 id="lbTitle">Project Title</h3>
         <p class="lb-role" id="lbRole">Shoot · Edit · Grade</p>
@@ -437,6 +420,21 @@
               <div class="field">
                 <label for="pfClient">Client / Tag</label>
                 <input id="pfClient" type="text" placeholder="e.g. Personal / Brand Name" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pfViews">Views (Optional)</label>
+                <input id="pfViews" type="text" placeholder="e.g. 25.4K" />
+              </div>
+              <div class="field">
+                <label for="pfLikes">Likes (Optional)</label>
+                <input id="pfLikes" type="text" placeholder="e.g. 1,161" />
+              </div>
+              <div class="field">
+                <label for="pfComments">Comments</label>
+                <input id="pfComments" type="text" placeholder="e.g. 12" />
               </div>
             </div>
 

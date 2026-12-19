@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #08080a;
   --bg-elevated: #101014;
   --bg-card: #131318;
@@ -836,6 +837,41 @@ textarea {
   color: var(--text-muted);
 }
 
+.work-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-strong);
+  color: #e4e2ea;
+}
+
+.stat-pill--like {
+  border-color: rgba(255, 77, 46, 0.35);
+  color: #ffb8ab;
+}
+
+.lb-stats {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lb-stats[hidden] {
+  display: none;
+}
+
 .work-footer {
   margin-top: auto;
   padding-top: 12px;
@@ -1280,13 +1316,20 @@ textarea {
 
 .lightbox {
   position: relative;
-  width: min(100%, 960px);
+  width: min(100%, 920px);
   max-height: 92vh;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-lg);
+}
+
+.lightbox::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar {
+  display: none;
 }
 
 .modal-close {
@@ -1318,7 +1361,7 @@ textarea {
 
 .lightbox-nav {
   position: absolute;
-  top: 220px;
+  top: 185px;
   left: 14px;
   right: 14px;
   display: flex;
@@ -1360,16 +1403,18 @@ textarea {
 .lightbox-stage video {
   width: 100%;
   aspect-ratio: 16 / 9;
+  max-height: 54vh;
   border: 0;
   background: #000;
 }
 
 .lightbox-stage iframe.insta-embed {
   max-width: 420px;
-  height: 540px;
+  height: 520px;
+  max-height: 60vh;
   aspect-ratio: auto;
   background: #fff;
-  margin: 14px auto;
+  margin: 12px auto;
   border-radius: 12px;
 }
 
@@ -1380,7 +1425,7 @@ textarea {
 
 .lb-poster-wrap img {
   width: 100%;
-  max-height: 520px;
+  max-height: 52vh;
   object-fit: cover;
 }
 
@@ -1538,6 +1583,8 @@ textarea {
 .drawer-body {
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 20px 22px 40px;
 }
 

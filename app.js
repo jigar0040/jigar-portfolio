@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "jigar_portfolio_studio_v5";
+  const STORAGE_KEY = "jigar_portfolio_studio_v6";
   const CATEGORIES = ["All", "Reels", "Cinematic", "Events", "Commercial", "Editing"];
 
   const defaultData = clone(window.PORTFOLIO_DATA || { profile: {}, services: [], projects: [] });
@@ -352,6 +352,14 @@
     });
   }
 
+  function renderStatsPills(proj) {
+    const items = [];
+    if (proj.views) items.push(`<span class="stat-pill" title="Views">👁 ${escapeHtml(proj.views)}</span>`);
+    if (proj.likes) items.push(`<span class="stat-pill stat-pill--like" title="Likes">♥ ${escapeHtml(proj.likes)}</span>`);
+    if (proj.comments) items.push(`<span class="stat-pill" title="Comments">💬 ${escapeHtml(proj.comments)}</span>`);
+    return items.join("");
+  }
+
   function renderWorkGrid() {
     const grid = document.getElementById("workGrid");
     if (!grid) return;
@@ -405,6 +413,11 @@
               </div>
               <h3 class="work-title">${escapeHtml(proj.title)}</h3>
               <p class="work-role">${escapeHtml(proj.role || proj.client || "Shoot & Edit")}</p>
+              ${
+                proj.views || proj.likes || proj.comments
+                  ? `<div class="work-stats-row mono">${renderStatsPills(proj)}</div>`
+                  : ""
+              }
               <div class="work-footer">
                 <span>${escapeHtml(proj.client || "Portfolio Piece")}</span>
                 ${
@@ -464,6 +477,12 @@
     setText("lbDuration", proj.duration || proj.aspect || "HD");
     setText("lbYear", proj.year || "");
     setText("lbPlatform", parsed.label);
+    const lbStats = document.getElementById("lbStats");
+    if (lbStats) {
+      const statsHtml = renderStatsPills(proj);
+      lbStats.innerHTML = statsHtml;
+      lbStats.hidden = !statsHtml;
+    }
     setText("lbTitle", proj.title);
     setText("lbRole", proj.role || proj.client || "");
     setText("lbDesc", proj.description || "");
@@ -629,6 +648,9 @@
     document.getElementById("pfYear").value = p.year || String(new Date().getFullYear());
     document.getElementById("pfRole").value = p.role || "";
     document.getElementById("pfClient").value = p.client || "";
+    document.getElementById("pfViews").value = p.views || "";
+    document.getElementById("pfLikes").value = p.likes || "";
+    document.getElementById("pfComments").value = p.comments || "";
     document.getElementById("pfThumb").value = p.thumbnail || "";
     document.getElementById("pfDesc").value = p.description || "";
     document.getElementById("pfFeatured").checked = Boolean(p.featured);
@@ -949,6 +971,9 @@ window.PORTFOLIO_DATA = ${JSON.stringify(state, null, 2)};
         year: document.getElementById("pfYear").value.trim() || String(new Date().getFullYear()),
         role: document.getElementById("pfRole").value.trim() || "Shoot · Edit",
         client: document.getElementById("pfClient").value.trim() || "Personal Work",
+        views: document.getElementById("pfViews").value.trim(),
+        likes: document.getElementById("pfLikes").value.trim(),
+        comments: document.getElementById("pfComments").value.trim(),
         description: document.getElementById("pfDesc").value.trim(),
         featured: document.getElementById("pfFeatured").checked,
         isSample: false

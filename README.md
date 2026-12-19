@@ -21,4 +21,9 @@ Double-click `index.html` in your browser to preview right away.
 
 > **Important:** Replacing `portfolio-data.js` ensures **everyone you send the link to** sees your exact Instagram links and videos (not just your own browser).
 
+## 3. Publish Free Online & Share Link (2 Minutes)
+1. Go to **https://app.netlify.com/drop** (sign up free).
+2. Drag & drop the entire `jigar-portfolio` folder onto the page.
+3. Copy your live HTTPS link (e.g., `https://jigar-films.netlify.app`) and put it in your **Instagram bio** or send it directly on **WhatsApp**!
 
+You can also deploy the same folder free on **GitHub Pages** or **Vercel**.
