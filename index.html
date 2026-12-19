@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jigar J. Bhadreshwara — Videographer &amp; Video Editor</title>
+  <meta
+    name="description"
+    content="Portfolio of Jigar J. Bhadreshwara — Videographer &amp; Video Editor based in Ahmedabad, Gujarat. Watch reels, cinematic films, event highlights, and brand edits."
+  />
+
+  <!-- Open Graph / WhatsApp / Instagram DM Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jigar J. Bhadreshwara — Videographer &amp; Video Editor" />
+  <meta
+    property="og:description"
+    content="Cinematic reels, food films, event highlights &amp; brand edits from Ahmedabad, Gujarat. Watch my work and book a shoot."
+  />
+  <meta property="og:image" content="assets/hero-cinema.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a0a0c" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle cinematic grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Timeline scroll progress scrubber -->
+  <div class="timeline-progress" aria-hidden="true">
+    <div class="timeline-progress__fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span class="brand-name" id="navBrand">JIGAR</span><span class="brand-accent">.</span>
+        <span class="brand-tc mono" id="liveTimecode">00:00:00:00</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="shareBtn" type="button" title="Copy &amp; share portfolio link" aria-label="Share portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </button>
+
+        <button class="manage-btn" id="openStudioBtn" type="button" title="Add or edit Instagram &amp; video links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Manage</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-cinema.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <!-- Viewfinder corner brackets -->
+      <div class="viewfinder" aria-hidden="true">
+        <span class="vf-corner vf-tl"></span>
+        <span class="vf-corner vf-tr"></span>
+        <span class="vf-corner vf-bl"></span>
+        <span class="vf-corner vf-br"></span>
+        <div class="vf-meta mono vf-meta-left">
+          <span class="rec-pill"><span class="rec-dot"></span> REC</span>
+          <span>4K · 24 FPS</span>
+        </div>
+        <div class="vf-meta mono vf-meta-right">
+          <span id="heroCityMeta">AHMEDABAD · IN</span>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow reveal">
+          <span class="status-dot"></span>
+          <span id="heroBadge">Available for Freelance &amp; Collaborations</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          <span class="hero-title-line" id="heroFirstName">JIGAR</span>
+          <span class="hero-title-line hero-title-outline" id="heroLastName">BHADRESHWARA</span>
+        </h1>
+
+        <p class="hero-role mono reveal" id="heroRole">Videographer · Video Editor</p>
+        <p class="hero-tagline reveal" id="heroTagline">
+          Turning raw moments into cinematic stories — from high-energy Instagram reels and food films to timeless event and brand edits.
+        </p>
+
+        <div class="hero-ctas reveal">
+          <button class="btn btn-primary" id="watchShowreelBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            Watch Showreel
+          </button>
+          <a href="#contact" class="btn btn-secondary">
+            Book a Shoot
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-socials reveal" id="heroSocials"></div>
+      </div>
+
+      <a href="#work" class="scroll-cue mono" aria-label="Scroll to work">
+        <span>SCROLL</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Selected Work / Portfolio Grid -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker mono">01 / SELECTED WORK</p>
+            <h2 class="section-title">Reels, Films &amp; Edits</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-subtitle">
+              Click any frame to watch preview or jump straight to the original Instagram / YouTube link.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar reveal">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter projects by category"></div>
+          <button class="add-quick-btn" id="quickAddBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add Video / Insta Link
+          </button>
+        </div>
+
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker mono">02 / WHAT I DO</p>
+            <h2 class="section-title">Creative Services</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-subtitle">
+              End-to-end visual production from shooting the scene to final edited export ready for every platform.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- About & Tools Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-media reveal">
+            <div class="about-frame">
+              <img src="assets/thumb-color-suite.jpg" alt="Editing desk setup aesthetic" />
+              <div class="about-frame-caption mono">
+                <span>EDITING SUITE</span>
+                <span id="aboutCityTag">AHMEDABAD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <p class="section-kicker mono">03 / ABOUT ME</p>
+            <h2 class="section-title">Behind The Lens &amp; Timeline</h2>
+            <p class="about-bio" id="aboutBio"></p>
+            <p class="about-edu mono" id="aboutEdu"></p>
+
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="tools-block">
+              <h3 class="tools-heading mono">WORKFLOW &amp; TOOLS</h3>
+              <div class="tools-chips" id="toolsChips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-info">
+            <p class="section-kicker mono">04 / GET IN TOUCH</p>
+            <h2 class="contact-title">Let's Create Something Unforgettable.</h2>
+            <p class="contact-desc">
+              Need cinematic reels, an event highlight film, a brand promo, or crisp editing for your raw footage? Drop a message on WhatsApp, Instagram, or email — usually replies within a few hours.
+            </p>
+
+            <div class="contact-direct">
+              <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" id="contactWhatsappBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.67-1.42 1.3-1.95 1.37-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.64-.61-2.89-1.25-4.78-4.17-4.92-4.36-.15-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.37z"></path>
+                </svg>
+                Chat on WhatsApp
+              </a>
+
+              <a href="#" target="_blank" rel="noopener" class="btn btn-secondary" id="contactInstaBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                DM on Instagram
+              </a>
+            </div>
+
+            <div class="contact-meta mono">
+              <div class="contact-meta-row">
+                <span class="meta-label">EMAIL</span>
+                <a href="mailto:jigarjb2004@gmail.com" id="contactEmailLink">jigarjb2004@gmail.com</a>
+                <button class="copy-mini" type="button" id="copyEmailBtn" title="Copy email">Copy</button>
+              </div>
+              <div class="contact-meta-row">
+                <span class="meta-label">PHONE</span>
+                <a href="tel:+917567978485" id="contactPhoneLink">+91 75679 78485</a>
+              </div>
+              <div class="contact-meta-row">
+                <span class="meta-label">BASE</span>
+                <span id="contactCityText">Ahmedabad, Gujarat</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="inquiryForm">
+            <h3 class="form-title">Quick Project Brief</h3>
+            <div class="field">
+              <label for="inqName">Your Name</label>
+              <input id="inqName" type="text" placeholder="e.g. Rahul Patel" required />
+            </div>
+            <div class="field">
+              <label for="inqType">Project Type</label>
+              <select id="inqType">
+                <option value="Instagram Reel Shoot & Edit">Instagram Reel Shoot &amp; Edit</option>
+                <option value="Video Editing (Raw Footage)">Video Editing (Raw Footage)</option>
+                <option value="Wedding / Event Highlight Film">Wedding / Event Highlight Film</option>
+                <option value="Commercial / Brand Video">Commercial / Brand Video</option>
+                <option value="Other Collaboration">Other Collaboration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inqMsg">Tell me about your idea</label>
+              <textarea id="inqMsg" rows="4" placeholder="Shoot date, location, style reference, or timeline..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-send="whatsapp">Send via WhatsApp</button>
+              <button type="button" class="btn btn-ghost" id="sendEmailInquiryBtn">Send via Email</button>
+            </div>
+            <p class="form-note mono">Opens WhatsApp or Email pre-filled with your brief — instant delivery.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand" id="footerBrand">JIGAR J. BHADRESHWARA</span>
+        <span class="footer-copy">© <span id="currentYear"></span> · All Rights Reserved</span>
+      </div>
+
+      <div class="footer-socials" id="footerSocials"></div>
+
+      <div class="footer-right">
+        <button class="footer-studio-link mono" type="button" id="footerStudioBtn">
+          ⚙ Studio Mode
+        </button>
+        <a href="#top" class="footer-top mono">↑ Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cinema Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox">
+      <button class="modal-close" id="lbClose" type="button" aria-label="Close modal">✕</button>
+      <div class="lightbox-nav">
+        <button class="lb-arrow" id="lbPrev" type="button" aria-label="Previous video">‹</button>
+        <button class="lb-arrow" id="lbNext" type="button" aria-label="Next video">›</button>
+      </div>
+
+      <div class="lightbox-stage" id="lbStage"></div>
+
+      <div class="lightbox-info">
+        <div class="lb-meta-top mono">
+          <span id="lbCategory">REELS</span>
+          <span class="dot-sep">•</span>
+          <span id="lbDuration">00:30</span>
+          <span class="dot-sep">•</span>
+          <span id="lbYear">2025</span>
+          <span class="platform-pill" id="lbPlatform">Instagram</span>
+        </div>
+        <h3 id="lbTitle">Project Title</h3>
+        <p class="lb-role" id="lbRole">Shoot · Edit · Grade</p>
+        <p class="lb-desc" id="lbDesc"></p>
+
+        <div class="lb-actions">
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="lbExternalBtn">
+            Open Original Link ↗
+          </a>
+          <button type="button" class="btn btn-secondary" id="lbCopyLinkBtn">Copy Video Link</button>
+          <button type="button" class="btn btn-ghost" id="lbEditBtn">Edit in Studio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Manager Drawer (Add / Edit Links & Profile) -->
+  <div class="drawer-backdrop" id="studioDrawer" hidden aria-hidden="true">
+    <aside class="studio-drawer" role="dialog" aria-modal="true" aria-label="Portfolio Studio Manager">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker mono">● STUDIO MODE</p>
+          <h2>Manage Portfolio &amp; Links</h2>
+        </div>
+        <button class="modal-close static" id="closeStudioBtn" type="button" aria-label="Close Studio">✕</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button class="dtab active" data-tab="videos" type="button">Videos &amp; Reels</button>
+        <button class="dtab" data-tab="profile" type="button">Profile &amp; Socials</button>
+        <button class="dtab" data-tab="publish" type="button">Save &amp; Share</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Tab 1: Videos -->
+        <div class="dpanel active" id="panel-videos">
+          <div class="studio-banner">
+            Paste any <strong>Instagram Reel / Post</strong>, <strong>YouTube</strong>, <strong>Vimeo</strong>, <strong>Google Drive</strong>, or <strong>MP4</strong> link. After editing, go to <strong>Save &amp; Share → Download portfolio-data.js</strong> so anyone with your site link sees your updates!
+          </div>
+
+          <form class="studio-form" id="projectForm">
+            <input type="hidden" id="pfId" />
+            <div class="sf-header">
+              <h3 id="pfHeading">Add New Video / Link</h3>
+              <button type="button" class="text-btn" id="pfCancelEdit" hidden>Cancel Edit</button>
+            </div>
+
+            <div class="field">
+              <label for="pfUrl">Video / Instagram / YouTube Link *</label>
+              <input id="pfUrl" type="url" placeholder="https://www.instagram.com/reel/..." required />
+              <span class="field-hint mono" id="pfUrlHint">Supports Instagram, YouTube, Shorts, Vimeo, Google Drive, MP4</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pfTitle">Title *</label>
+                <input id="pfTitle" type="text" placeholder="e.g. Navratri Garba Cinematic Reel" required />
+              </div>
+              <div class="field">
+                <label for="pfCategory">Category</label>
+                <select id="pfCategory">
+                  <option value="Reels">Reels</option>
+                  <option value="Cinematic">Cinematic</option>
+                  <option value="Events">Events</option>
+                  <option value="Commercial">Commercial</option>
+                  <option value="Editing">Editing</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pfAspect">Frame Format</label>
+                <select id="pfAspect">
+                  <option value="9:16">9:16 (Vertical Reel)</option>
+                  <option value="16:9">16:9 (Widescreen)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pfDuration">Duration</label>
+                <input id="pfDuration" type="text" placeholder="e.g. 00:32" />
+              </div>
+              <div class="field">
+                <label for="pfYear">Year</label>
+                <input id="pfYear" type="text" placeholder="2026" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pfRole">Your Role</label>
+                <input id="pfRole" type="text" placeholder="Shoot · Edit · Grade" />
+              </div>
+              <div class="field">
+                <label for="pfClient">Client / Tag</label>
+                <input id="pfClient" type="text" placeholder="e.g. Personal / Brand Name" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pfThumb">Thumbnail Image URL (Optional)</label>
+              <input id="pfThumb" type="text" placeholder="Paste image link or upload below (YouTube auto-fills!)" />
+              <div class="upload-row">
+                <label class="file-pill" for="pfThumbFile">Upload Cover Photo</label>
+                <input type="file" id="pfThumbFile" accept="image/*" hidden />
+                <span class="field-hint mono" id="pfThumbStatus">Auto-compressed for fast loading</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pfDesc">Short Description</label>
+              <textarea id="pfDesc" rows="2" placeholder="What makes this edit special?"></textarea>
+            </div>
+
+            <div class="field-check">
+              <label><input type="checkbox" id="pfFeatured" /> Feature as Showreel / Highlight</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-w" id="pfSubmitBtn">+ Add to Portfolio</button>
+          </form>
+
+          <div class="studio-list-head">
+            <h3>Your Projects (<span id="projectCount">0</span>)</h3>
+          </div>
+          <div class="studio-project-list" id="studioProjectList"></div>
+        </div>
+
+        <!-- Tab 2: Profile & Socials -->
+        <div class="dpanel" id="panel-profile">
+          <form class="studio-form" id="profileForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="prFirst">First Name</label>
+                <input id="prFirst" type="text" />
+              </div>
+              <div class="field">
+                <label for="prLast">Last Name</label>
+                <input id="prLast" type="text" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prRole">Role Line</label>
+              <input id="prRole" type="text" placeholder="Videographer · Video Editor" />
+            </div>
+
+            <div class="field">
+              <label for="prBadge">Availability Badge</label>
+              <input id="prBadge" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="prCity">City / Location</label>
+              <input id="prCity" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="prTagline">Hero Tagline</label>
+              <textarea id="prTagline" rows="2"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="prBio">About Bio</label>
+              <textarea id="prBio" rows="4"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="prShowreel">Main Showreel URL (Optional)</label>
+              <input id="prShowreel" type="url" placeholder="https://youtu.be/... or https://www.instagram.com/reel/..." />
+            </div>
+
+            <hr class="sf-divider" />
+            <h3 class="sf-subhead">Social &amp; Contact Links</h3>
+
+            <div class="field">
+              <label for="prInsta">Instagram Profile URL</label>
+              <input id="prInsta" type="url" placeholder="https://www.instagram.com/yourhandle/" />
+            </div>
+
+            <div class="field">
+              <label for="prYt">YouTube Channel URL</label>
+              <input id="prYt" type="url" placeholder="https://www.youtube.com/@yourchannel" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="prPhone">Phone (Display)</label>
+                <input id="prPhone" type="text" />
+              </div>
+              <div class="field">
+                <label for="prWhatsapp">WhatsApp Number (digits only)</label>
+                <input id="prWhatsapp" type="text" placeholder="917567978485" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prEmail">Email</label>
+              <input id="prEmail" type="email" />
+            </div>
+
+            <div class="field">
+              <label for="prTools">Tools &amp; Skills (comma separated)</label>
+              <input id="prTools" type="text" placeholder="DaVinci Resolve, CapCut, Figma, Beat-Sync Editing" />
+            </div>
+
+            <button type="submit" class="btn btn-primary full-w">Save Profile Changes</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Save & Share -->
+        <div class="dpanel" id="panel-publish">
+          <div class="publish-card">
+            <h3>1. Save Permanently for Everyone</h3>
+            <p>
+              Browser changes save immediately on <strong>your device</strong>. To make sure <strong>clients and friends see your updated Instagram links</strong> when you share the website link, download the updated config file and replace <code>portfolio-data.js</code> in your project folder before deploying.
+            </p>
+            <div class="publish-actions">
+              <button type="button" class="btn btn-primary full-w" id="downloadDataBtn">
+                ⬇ Download portfolio-data.js
+              </button>
+              <button type="button" class="btn btn-secondary full-w" id="copyDataBtn">
+                Copy portfolio-data.js Code
+              </button>
+            </div>
+          </div>
+
+          <div class="publish-card">
+            <h3>2. Share Live Online (Free in 2 Minutes)</h3>
+            <ol class="publish-steps">
+              <li>Replace <code>portfolio-data.js</code> in your <code>jigar-portfolio</code> folder.</li>
+              <li>Open <strong>app.netlify.com/drop</strong> (or Vercel / GitHub Pages).</li>
+              <li>Drag &amp; drop the entire <code>jigar-portfolio</code> folder.</li>
+              <li>You get a live HTTPS link (e.g. <code>jigar-films.netlify.app</code>) to send on WhatsApp &amp; Instagram bio!</li>
+            </ol>
+          </div>
+
+          <div class="publish-card danger-card">
+            <h3>Reset Local Edits</h3>
+            <p>Clear your browser's saved edits and reload straight from <code>portfolio-data.js</code>.</p>
+            <button type="button" class="btn btn-ghost full-w" id="resetDataBtn">Reset to File Defaults</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
