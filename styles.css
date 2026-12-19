@@ -881,6 +881,11 @@ textarea {
   color: #e4e2ea;
 }
 
+.stat-pill--view {
+  border-color: rgba(212, 168, 83, 0.45);
+  color: var(--gold);
+}
+
 .stat-pill--like {
   border-color: rgba(255, 77, 46, 0.35);
   color: #ffb8ab;

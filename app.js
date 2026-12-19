@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "jigar_portfolio_studio_v6";
+  const STORAGE_KEY = "jigar_portfolio_studio_v7";
   const CATEGORIES = ["All", "Reels", "Cinematic", "Events", "Commercial", "Editing"];
 
   const defaultData = clone(window.PORTFOLIO_DATA || { profile: {}, services: [], projects: [] });
@@ -352,9 +352,15 @@
     });
   }
 
+  function formatViewsLabel(raw) {
+    const val = String(raw || "").trim();
+    if (!val) return "";
+    return /view/i.test(val) ? val : `${val} views`;
+  }
+
   function renderStatsPills(proj) {
     const items = [];
-    if (proj.views) items.push(`<span class="stat-pill" title="Views">👁 ${escapeHtml(proj.views)}</span>`);
+    if (proj.views) items.push(`<span class="stat-pill stat-pill--view" title="Views">👁 ${escapeHtml(formatViewsLabel(proj.views))}</span>`);
     if (proj.likes) items.push(`<span class="stat-pill stat-pill--like" title="Likes">♥ ${escapeHtml(proj.likes)}</span>`);
     if (proj.comments) items.push(`<span class="stat-pill" title="Comments">💬 ${escapeHtml(proj.comments)}</span>`);
     return items.join("");
@@ -409,7 +415,7 @@
             <div class="work-body">
               <div class="work-meta-line mono">
                 <span>${escapeHtml(proj.category || "Video")}</span>
-                <span>${escapeHtml(proj.year || "")}</span>
+                <span>${proj.views ? `👁 ${escapeHtml(formatViewsLabel(proj.views))}` : ""}</span>
               </div>
               <h3 class="work-title">${escapeHtml(proj.title)}</h3>
               <p class="work-role">${escapeHtml(proj.role || proj.client || "Shoot & Edit")}</p>
@@ -479,7 +485,6 @@
 
     setText("lbCategory", (proj.category || "VIDEO").toUpperCase());
     setText("lbDuration", proj.duration || proj.aspect || "HD");
-    setText("lbYear", proj.year || "");
     setText("lbPlatform", parsed.label);
     const lbStats = document.getElementById("lbStats");
     if (lbStats) {
